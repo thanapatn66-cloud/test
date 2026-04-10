@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Appointment List</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        h1, h2, h3, .font-manrope {
+            font-family: 'Manrope', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 flex p-6">
+    <div class="w-full">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-6">
+    <div>
+    <h1 class="text-3xl font-bold text-slate-900 font-manrope">Appointment List</h1>
+    </div>
+
+    </div>
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="overflow-x-auto custom-scrollbar">
+    <table class="w-full text-left border-collapse" id="myTable">
+    <thead>
+        <tr class="bg-slate-50/50 border-b border-slate-100">
+        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider w-16">No.</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Name &amp; Lastname</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Phone Number</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Email</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Contact Channel</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Line ID</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Phone Number</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Appointment Date</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Appointment Time</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Doctor</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Center Beauty</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Center General</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Initial Symptoms</th>
+    </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+    </tbody>
+    </table>
+    </div>
+    <div class="py-20 flex flex-col items-center justify-center text-slate-400" id="loadingState">
+    <span class="material-symbols-outlined text-4xl animate-spin mb-4">sync</span>
+    <p class="text-sm">Fetching appointment data...</p>
+    </div>
+    </div>
+    </div>
+<script>
+    const formatData = (val) => val && val.toString().trim() !== '' ? val : '<span class="text-slate-300">-</span>';
+
+    fetch('data_api.php')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('loadingState').style.display = 'none';
+            const tbody = document.querySelector('#myTable tbody');
+            
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="13" class="px-6 py-10 text-center text-slate-500">No appointments found.</td></tr>`;
+                return;
+            }
+
+            data.forEach((row, N) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/80 transition-colors group';
+
+                tr.innerHTML = `
+                    <td class="px-6 py-4 text-sm font-semibold text-slate-400">${N + 1}</td>
+                    <td class="px-6 py-4 text-sm font-semibold text-slate-900">${formatData(row.name)}</td>
+                    <td class="px-6 py-4 text-sm text-slate-700">${formatData(row.phone)}</td>
+                    <td class="px-6 py-4 text-sm text-slate-600">${formatData(row.email)}</td>
+                    <td class="px-6 py-4 text-sm text-slate-600">${formatData(row.contact_channel)}</td>
+                    <td class="px-6 py-4 text-sm text-slate-600">${formatData(row.line_id)}</td>
+                    <td class="px-6 py-4 text-sm text-slate-600">${formatData(row.phone_number)}</td>
+                    <td class="px-6 py-4 text-sm text-slate-700">${formatData(row.appointment_date)}</td>
+                    <td class="px-6 py-4 text-sm text-slate-700">${formatData(row.appointment_time)}</td>
+                    <td class="px-6 py-4 text-sm text-slate-600">${formatData(row.doctor)}</td>
+                    <td class="px-6 py-4 text-sm text-slate-600">${formatData(row.center_beauty)}</td>
+                    <td class="px-6 py-4 text-sm text-slate-600">${formatData(row.center_general)}</td>
+                    <td class="px-6 py-4 text-sm text-slate-600">${formatData(row.symptom)}</td>
+                `;
+                tbody.appendChild(tr);
+                })
+            });
+        
+        
+</script>
+</body></html>
